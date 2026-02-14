@@ -30,13 +30,10 @@ describe("Chat-application", () => {
             type: 'join-room',
             room: 'room1'
         }))
-        ws1.send(JSON.stringify({
-            type: "chat",
-            room: "Room 1",
-            message: "Hi there"
-        }))
+
         await new Promise<void>((resolve) => {
-            ws2.onmessage = ({data}) => {
+            ws2.onmessage = (obj) => {
+                const data = obj.data as string;
                 const parsedData = JSON.parse(data);
                 expect(parsedData.type == "chat")
                 expect(parsedData.message == "Hi there")
